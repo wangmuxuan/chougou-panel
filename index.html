@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>臭狗面板 ChouGou Panel</title>
+  <meta name="description" content="臭狗面板，一个原创的服务器管理面板前端原型。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">CG</div>
+        <div>
+          <p class="brand-kicker">Control Surface</p>
+          <h1>臭狗面板</h1>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-panel="overview">总览</button>
+        <button class="nav-item" data-panel="sites">网站</button>
+        <button class="nav-item" data-panel="database">数据库</button>
+        <button class="nav-item" data-panel="files">文件</button>
+        <button class="nav-item" data-panel="security">安全</button>
+        <button class="nav-item" data-panel="tasks">计划任务</button>
+      </nav>
+
+      <section class="server-card">
+        <p class="eyebrow">Current Node</p>
+        <h2>dedirock-prod-01</h2>
+        <ul class="server-meta">
+          <li><span>公网 IP</span><strong>192.227.228.86</strong></li>
+          <li><span>系统</span><strong>Ubuntu 24.04 LTS</strong></li>
+          <li><span>控制器</span><strong>ChouGou Core v0.1</strong></li>
+        </ul>
+      </section>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Self-hosted server cockpit</p>
+          <h2 id="panel-title">总览</h2>
+        </div>
+
+        <div class="topbar-actions">
+          <label class="search">
+            <span>⌕</span>
+            <input type="text" placeholder="搜索站点、服务、日志">
+          </label>
+          <button class="ghost-button">创建站点</button>
+          <button class="primary-button">快速部署</button>
+        </div>
+      </header>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">原创面板原型</p>
+          <h3>像宝塔一样顺手，但不是宝塔翻版。</h3>
+          <p>
+            这是一个面向服务器管理的原创控制台前端，保留熟悉的信息架构，
+            用更锋利的视觉层级、状态卡片和运维动作入口，适合作为后续接 API 的起点。
+          </p>
+        </div>
+        <div class="hero-metrics">
+          <div class="metric-card">
+            <span>CPU</span>
+            <strong id="cpu-value">17%</strong>
+            <small>负载温和</small>
+          </div>
+          <div class="metric-card">
+            <span>内存</span>
+            <strong id="mem-value">42%</strong>
+            <small>6.7 / 16 GB</small>
+          </div>
+          <div class="metric-card">
+            <span>磁盘</span>
+            <strong id="disk-value">58%</strong>
+            <small>NVMe /data</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel-grid" id="overview-panel">
+        <article class="card chart-card">
+          <div class="card-head">
+            <div>
+              <p class="eyebrow">实时负载</p>
+              <h3>资源监控</h3>
+            </div>
+            <span class="badge online">LIVE</span>
+          </div>
+          <div class="bars" id="load-bars"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <p class="eyebrow">站点运行</p>
+              <h3>热门网站</h3>
+            </div>
+            <a href="#" class="mini-link">管理全部</a>
+          </div>
+          <div class="site-list">
+            <div class="site-row">
+              <div>
+                <strong>clay.lcann.org</strong>
+                <span>PHP 8.2 / Nginx / SSL 已启用</span>
+              </div>
+              <em class="pill success">稳定</em>
+            </div>
+            <div class="site-row">
+              <div>
+                <strong>Mall.ml</strong>
+                <span>静态展示页 / 自定义视觉</span>
+              </div>
+              <em class="pill info">在线</em>
+            </div>
+            <div class="site-row">
+              <div>
+                <strong>privatebin</strong>
+                <span>匿名粘贴服务 / 附件审计已接入</span>
+              </div>
+              <em class="pill warn">受监控</em>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <p class="eyebrow">系统动作</p>
+              <h3>快捷操作</h3>
+            </div>
+          </div>
+          <div class="action-grid">
+            <button class="action-button">新建网站</button>
+            <button class="action-button">签发证书</button>
+            <button class="action-button">重载 Nginx</button>
+            <button class="action-button">备份数据库</button>
+            <button class="action-button">查看日志</button>
+            <button class="action-button">计划任务</button>
+          </div>
+        </article>
+
+        <article class="card wide">
+          <div class="card-head">
+            <div>
+              <p class="eyebrow">终端摘要</p>
+              <h3>最新事件流</h3>
+            </div>
+            <span class="badge dark">STREAM</span>
+          </div>
+          <pre class="terminal">[10:48:08] ssh connected -> root@192.227.228.86
+[10:49:11] panel daemon warmed up
+[10:50:03] site sync complete -> Mall.ml
+[10:50:26] nginx reload queued
+[10:51:42] tls certificate healthy
+[10:52:07] backup job finished in 4.2s</pre>
+        </article>
+      </section>
+
+      <section class="panel-grid is-hidden" id="sites-panel">
+        <article class="card wide">
+          <div class="card-head">
+            <div>
+              <p class="eyebrow">网站管理</p>
+              <h3>站点列表</h3>
+            </div>
+            <button class="primary-button small">新增站点</button>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>域名</th>
+                <th>运行环境</th>
+                <th>根目录</th>
+                <th>证书</th>
+                <th>状态</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>clay.lcann.org</td>
+                <td>PHP 8.2</td>
+                <td>/www/wwwroot/clay.lcann.org</td>
+                <td>Let's Encrypt</td>
+                <td><span class="pill success">正常</span></td>
+              </tr>
+              <tr>
+                <td>Mall.ml</td>
+                <td>Static / PHP</td>
+                <td>/www/wwwroot/Mall.ml</td>
+                <td>自定义</td>
+                <td><span class="pill info">在线</span></td>
+              </tr>
+              <tr>
+                <td>privatebin</td>
+                <td>PHP 8.2</td>
+                <td>/www/wwwroot/clay.lcann.org</td>
+                <td>Let's Encrypt</td>
+                <td><span class="pill warn">观察中</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+      </section>
+
+      <section class="panel-grid is-hidden" id="database-panel">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <p class="eyebrow">数据库</p>
+              <h3>实例状态</h3>
+            </div>
+          </div>
+          <div class="kv-list">
+            <div><span>MySQL</span><strong>8.0.41</strong></div>
+            <div><span>连接数</span><strong>32 / 200</strong></div>
+            <div><span>慢查询</span><strong>3</strong></div>
+            <div><span>最后备份</span><strong>今天 03:10</strong></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel-grid is-hidden" id="files-panel">
+        <article class="card wide">
+          <div class="card-head">
+            <div>
+              <p class="eyebrow">文件管理</p>
+              <h3>快速路径</h3>
+            </div>
+          </div>
+          <div class="path-grid">
+            <div class="path-chip">/www/wwwroot</div>
+            <div class="path-chip">/www/wwwlogs</div>
+            <div class="path-chip">/etc/nginx</div>
+            <div class="path-chip">/var/log</div>
+            <div class="path-chip">/home</div>
+            <div class="path-chip">/tmp</div>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel-grid is-hidden" id="security-panel">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <p class="eyebrow">安全状态</p>
+              <h3>核心策略</h3>
+            </div>
+          </div>
+          <div class="security-list">
+            <div><strong>SSH</strong><span>仅 22 端口开放 / Root 登录已启用</span></div>
+            <div><strong>防火墙</strong><span>规则集 18 条</span></div>
+            <div><strong>证书</strong><span>2 个域名将在 21 天后续期</span></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel-grid is-hidden" id="tasks-panel">
+        <article class="card wide">
+          <div class="card-head">
+            <div>
+              <p class="eyebrow">计划任务</p>
+              <h3>自动化执行队列</h3>
+            </div>
+          </div>
+          <div class="task-list">
+            <div class="task-row"><strong>03:10</strong><span>MySQL 自动备份</span><em>成功</em></div>
+            <div class="task-row"><strong>04:00</strong><span>Nginx 日志切割</span><em>成功</em></div>
+            <div class="task-row"><strong>05:30</strong><span>系统安全更新检查</span><em>等待</em></div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
