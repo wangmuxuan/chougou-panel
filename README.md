@@ -1,65 +1,94 @@
 # 臭狗面板 ChouGou Panel
 
-一个原创的服务器管理面板前端原型。
+臭狗面板是一个原创的服务器管理面板骨架，不复制现有面板代码，但参考了常见 Linux 管理面板的操作路径。
 
-它参考了常见服务器面板的使用习惯，比如：
+当前版本提供：
 
-- 左侧导航
-- 总览仪表盘
-- 网站/数据库/文件/安全/计划任务模块
-- 快捷运维入口
+- 网站管理
+- Onion 路由服务入口
+- Nginx / PHP / 数据库信息页
+- SSL / 防火墙端口视图
+- 服务器基础信息
+- 反向代理配置页
+- Docker 容器页
+- 本地 SSH 连接表单
+- 面板设置
+- 多语言切换
 
-但这不是任何现有面板的代码拷贝，而是一套单独实现的 UI 原型，适合继续接入你自己的后端 API。
+## 支持语言
 
-## 当前内容
+- 简体中文
+- 繁體中文
+- English
+- Español
+- Deutsch
+- 日本語
+- Français
+- 한국어
 
-- `index.html`：主界面
-- `styles.css`：样式
-- `app.js`：基础交互和模拟数据
+## 项目结构
 
-## 适合继续扩展的方向
-
-1. 接入真实服务器 API
-2. 增加登录页和权限系统
-3. 文件管理器
-4. 站点创建向导
-5. Docker / Supervisor / Cron 管理
-6. SSH Web Terminal
+- `index.php`：主入口
+- `panel.css`：界面样式
+- `panel.js`：轻交互
+- `src/bootstrap.php`：初始化逻辑
+- `src/data.php`：模块数据
+- `src/i18n.php`：多语言词典
+- `scripts/deploy-random-port.sh`：随机端口部署脚本
+- `scripts/setup-onion-service.sh`：Tor Hidden Service 示例脚本
 
 ## 本地运行
 
-直接双击 `index.html` 即可预览。
-
-如果你想用本地静态服务：
-
 ```bash
-python -m http.server 8080
+php -S 127.0.0.1:8080 -t .
 ```
 
-然后访问：
+打开：
 
-`http://localhost:8080`
+`http://127.0.0.1:8080`
 
-## 发布到 GitHub
+## 通过服务器 IP + 随机端口访问
 
-1. 在 GitHub 新建一个仓库，比如 `chougou-panel`
-2. 把本目录文件上传进去
-3. 如果你要用 GitHub Pages：
-   - 打开仓库 `Settings`
-   - 打开 `Pages`
-   - Source 选 `Deploy from a branch`
-   - Branch 选 `main` / `/root`
-4. 保存后几分钟就会生成静态访问地址
+在 Linux 服务器上执行：
+
+```bash
+chmod +x scripts/deploy-random-port.sh
+sudo ./scripts/deploy-random-port.sh
+```
+
+或者自定义端口：
+
+```bash
+sudo ./scripts/deploy-random-port.sh 23341
+```
+
+脚本会：
+
+1. 生成 systemd 服务
+2. 用 PHP 内置服务启动面板
+3. 尝试开放对应防火墙端口
+4. 输出 `http://服务器IP:端口`
+
+## 配置 Onion 域名
+
+如果服务器安装了 `tor`，可以执行：
+
+```bash
+chmod +x scripts/setup-onion-service.sh
+sudo ./scripts/setup-onion-service.sh chougou-panel 23341
+```
+
+它会为本地 `23341` 端口生成一个 `.onion` Hidden Service 映射。
+
+## 下一步适合继续补的能力
+
+1. 登录认证和权限系统
+2. 真正的命令执行后端
+3. WebSSH 终端
+4. Docker API 控制
+5. Nginx / 防火墙配置写入
+6. 数据库管理和备份任务
 
 ## 说明
 
-这个版本是“能展示、能继续开发”的前端 MVP。
-
-如果你下一步要，我可以继续给你补：
-
-- 登录页
-- WebSSH 终端页
-- 文件管理页
-- 网站创建弹窗
-- Docker 管理页
-- 真实 PHP / Node 后端
+这个仓库当前是“可跑的面板骨架 + 多语言 UI + 部署脚本”，重点是把结构搭对，方便继续扩展成真正可用的运维面板。
